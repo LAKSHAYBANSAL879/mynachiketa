@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 
 const Profile = () => {
   const [username, setUsername] = useState("");
@@ -43,7 +44,7 @@ const [apidata,setApi]=useState();
         <h2>Rapid Ratings: {apidata?.perfs?.rapid?.rating || 0}</h2>
         <h2>Classical Ratings: {apidata?.perfs?.classical?.rating || 0}</h2>
 
-
+<Link to='/tournament'>Tournaments info</Link>
       </div>
      </div>
     </div>
