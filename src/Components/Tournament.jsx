@@ -6,7 +6,7 @@ const Tournament = () => {
     try {
       const apiurl = "https://lichess.org/api/tournament";
       const response = await axios.get(apiurl);
-    //   console.log(response);
+      console.log("response is ",response.data);
       setData(response.data);
     } catch (err) {
       console.error("Error fetching data:", err);
@@ -15,16 +15,17 @@ const Tournament = () => {
   useEffect(()=>{
 getData();
   },[])
-  console.log(data);
+  console.log("data is",data);
   return (
-    <div>Tournament informaton
+    <div> Recently created Tournament informaton
 
         <div>
             {data?.created?.map((tour)=>{
+                return(
                 <div key={tour?.id}>
-                    <h1>{tour?.fullName}</h1>
+                    <h4>Name: {tour?.fullName}</h4>
                 </div>
-            })}
+            )})}
         </div>
     </div>
   )
